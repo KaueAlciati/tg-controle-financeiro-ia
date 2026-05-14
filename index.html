@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinPulse - AI Financial Dashboard</title>
+    <title>FinControl IA</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -12,30 +12,110 @@
 </head>
 
 <body>
+
+        <div class="auth-overlay" id="authOverlay">
+        <div class="auth-bg-grid"></div>
+        <div class="auth-shape auth-shape-one"></div>
+        <div class="auth-shape auth-shape-two"></div>
+
+        <section class="auth-shell">
+            <div class="auth-visual">
+                <div class="auth-logo-mark">
+                    <i class="ph-fill ph-pulse"></i>
+                </div>
+                <span class="auth-kicker">FinControl IA</span>
+                <h1>Controle seus gastos com menos atrito.</h1>
+                <p>Registre despesas, acompanhe o saldo e use IA para transformar mensagens em transações.</p>
+
+                <div class="auth-preview-card">
+                    <div class="preview-header">
+                        <span>Resumo mensal</span>
+                        <strong>R$ 3.248,90</strong>
+                    </div>
+                    <div class="preview-chart" aria-hidden="true">
+                        <span style="height: 42%"></span>
+                        <span style="height: 68%"></span>
+                        <span style="height: 36%"></span>
+                        <span style="height: 82%"></span>
+                        <span style="height: 56%"></span>
+                        <span style="height: 74%"></span>
+                    </div>
+                    <div class="preview-row">
+                        <span>IA classificou</span>
+                        <strong>12 transações</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-box">
+                <div class="auth-logo">
+                    <i class="ph-fill ph-pulse"></i>
+                    <span>FinControl IA</span>
+                </div>
+                <p class="auth-subtitle">Acesse sua área financeira</p>
+
+                <div class="auth-tabs">
+                    <button class="auth-tab active" id="tabLogin">Login</button>
+                    <button class="auth-tab" id="tabRegister">Cadastro</button>
+                </div>
+
+                <div id="formLogin">
+                    <div class="auth-field">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" placeholder="seu@email.com">
+                    </div>
+                    <div class="auth-field">
+                        <label>Senha</label>
+                        <input type="password" id="loginPassword" placeholder="Sua senha">
+                    </div>
+                    <button class="btn btn-primary auth-submit" id="btnLogin">Entrar</button>
+                </div>
+
+                <div id="formRegister" style="display:none;">
+                    <div class="auth-field">
+                        <label>Nome</label>
+                        <input type="text" id="registerName" placeholder="Seu nome">
+                    </div>
+                    <div class="auth-field">
+                        <label>Email</label>
+                        <input type="email" id="registerEmail" placeholder="seu@email.com">
+                    </div>
+                    <div class="auth-field">
+                        <label>Senha</label>
+                        <input type="password" id="registerPassword" placeholder="Crie uma senha">
+                    </div>
+                    <button class="btn btn-primary auth-submit" id="btnRegister">Criar conta</button>
+                </div>
+
+                <p id="authError" class="auth-error"></p>
+            </div>
+        </section>
+    </div>
+
     <div class="app-container">
         <!-- Left Sidebar (Persistent) -->
         <aside class="sidebar">
             <div class="sidebar-top">
                 <div class="logo">
                     <i class="ph-fill ph-pulse"></i>
-                    <span>FinPulse</span>
+                    <span>FinControl IA</span>
                 </div>
                 <nav class="menu">
                     <a href="#" class="menu-item active" data-target="overview">
                         <i class="ph ph-squares-four"></i>
-                        <span>Overview</span>
+                        <span>Visão geral</span>
                     </a>
                     <a href="#" class="menu-item" data-target="transactions">
                         <i class="ph ph-arrows-left-right"></i>
-                        <span>Transactions</span>
+                        <span>Transações</span>
                     </a>
                     <a href="#" class="menu-item" data-target="goals">
                         <i class="ph ph-target"></i>
-                        <span>Goals</span>
+                        <span>Metas</span>
                     </a>
                     <a href="#" class="menu-item" data-target="investments">
                         <i class="ph ph-chart-line-up"></i>
-                        <span>Investments</span>
+                        <span>Investimentos</span>
                     </a>
                 </nav>
             </div>
@@ -58,6 +138,9 @@
                     </div>
                     <i class="ph ph-caret-down"></i>
                 </div>
+                <button id="btnLogout" style="width:100%; margin-top:8px; padding:8px; background:transparent; border:1px solid rgba(255,76,76,0.3); color:#FF4C4C; border-radius:8px; cursor:pointer; font-size:13px;">
+                    <i class="ph ph-sign-out"></i> Sair
+                </button>
             </div>
         </aside>
 
@@ -66,7 +149,7 @@
             <header class="dashboard-header">
                 <div class="header-titles">
                     <h1>Dashboard</h1>
-                    <p>Welcome back, Alex. Your finances look solid.</p>
+                    <p>Bem-vindo. Suas finanças estão sob controle.</p>
                 </div>
                 <div class="header-actions">
                     <button class="icon-btn">
@@ -82,58 +165,48 @@
             <div class="dashboard-content">
                 <div class="balance-card">
                     <div class="balance-header">
-                        <h2>Total Balance</h2>
-                        <span class="trend positive">
-                            <i class="ph ph-trend-up"></i> +2.4%
+                        <h2>Saldo total</h2>
+                        <span class="trend positive" id="transaction-count-badge">
+                            <i class="ph ph-wallet"></i> 0 transações
                         </span>
                     </div>
-                    <div class="balance-amount">$42,850.20</div>
+                    <div class="balance-amount">R$0,00</div>
                     <div class="balance-actions">
                         <button class="btn btn-primary">
-                            <i class="ph ph-plus"></i> Add Money
+                            <i class="ph ph-plus"></i> Adicionar
                         </button>
                         <button class="btn btn-secondary">
-                            <i class="ph ph-paper-plane-tilt"></i> Send
+                            <i class="ph ph-paper-plane-tilt"></i> Enviar
                         </button>
                     </div>
                 </div>
 
                 <div class="spending-card">
-                    <h2>Spending Breakdown</h2>
+                    <h2>Despesas por categoria</h2>
                     <div class="spending-content">
                         <div class="chart-container">
                             <canvas id="spendingChart"></canvas>
                             <div class="chart-center">
                                 <span>Total</span>
-                                <h3>$1,240</h3>
+                                <h3>R$0,00</h3>
                             </div>
                         </div>
-                        <div class="spending-legend">
-                            <div class="legend-item">
-                                <div class="legend-color highlight-1"></div>
-                                <div class="legend-info">
-                                    <span class="legend-label">Housing</span>
-                                    <span class="legend-value">40%</span>
-                                </div>
-                            </div>
-                            <div class="legend-item">
-                                <div class="legend-color highlight-2"></div>
-                                <div class="legend-info">
-                                    <span class="legend-label">Groceries</span>
-                                    <span class="legend-value">30%</span>
-                                </div>
-                            </div>
-                            <div class="legend-item">
-                                <div class="legend-color highlight-3"></div>
-                                <div class="legend-info">
-                                    <span class="legend-label">Entertainment</span>
-                                    <span class="legend-value">30%</span>
-                                </div>
-                            </div>
+                        <div class="spending-legend" id="spending-legend">
+                            <p class="empty-state">Nenhuma despesa registrada ainda.</p>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <section class="overview-transactions-card">
+                <div class="section-header">
+                    <h2>Últimas transações</h2>
+                    <button class="tab-btn" id="btnViewTransactions">Ver todas</button>
+                </div>
+                <div class="overview-transactions-list" id="overview-transactions">
+                    <p class="empty-state">Nenhuma transação registrada ainda.</p>
+                </div>
+            </section>
         </main>
 
         <aside class="ai-panel view active" id="overview-ai">
@@ -145,7 +218,7 @@
                     </div>
                     <div class="ai-info">
                         <h2>FinAI Assistant</h2>
-                        <span class="ai-subtitle">Online • Personal Advisor</span>
+                        <span class="ai-subtitle">Online • Assistente financeiro</span>
                     </div>
                 </div>
                 <button class="icon-btn" style="border: none; background: transparent;">
@@ -156,21 +229,19 @@
             <div class="chat-area">
                 <div class="message ai-message">
                     <div class="bubble">
-                        Based on your recent spending, you're 15% above your Groceries budget. Shall we adjust your
-                        target for this month?
+                        Posso ajudar a registrar gastos, receitas e organizar suas transações por categoria.
                     </div>
                     <span class="time">10:42 AM</span>
                 </div>
                 <div class="message user-message">
                     <div class="bubble">
-                        Show me a projection if I cut back by $200.
+                        Registrei R$ 35 de mercado hoje.
                     </div>
                     <span class="time">10:45 AM</span>
                 </div>
                 <div class="message ai-message">
                     <div class="bubble">
-                        If you save an extra $200 this month and invest it in your <strong>Tech Index Fund</strong>, you
-                        could reach your goal 2 weeks earlier! 🚀
+                        Entendi. Posso classificar essa movimentação como Alimentação e atualizar seu resumo.
                     </div>
                     <span class="time">10:46 AM</span>
                 </div>
@@ -178,7 +249,7 @@
 
             <div class="chat-input-area">
                 <div class="input-wrapper">
-                    <input type="text" placeholder="Type your message...">
+                    <input type="text" placeholder="Digite uma mensagem...">
                     <button class="mic-btn"><i class="ph ph-microphone"></i></button>
                     <button class="send-btn"><i class="ph-fill ph-paper-plane-right"></i></button>
                 </div>
@@ -189,75 +260,28 @@
         <main class="dashboard view" id="transactions-dashboard">
             <header class="dashboard-header">
                 <div class="header-titles">
-                    <h1>Transactions</h1>
-                    <p>Track your recent financial activity.</p>
+                    <h1>Transações</h1>
+                    <p>Acompanhe suas movimentações recentes.</p>
                 </div>
                 <div class="header-actions">
                     <button class="btn btn-secondary" style="padding: 10px 16px; font-size: 14px;">
-                        <i class="ph ph-funnel"></i> Filter
+                        <i class="ph ph-funnel"></i> Filtrar
                     </button>
                     <button class="btn btn-secondary" style="padding: 10px 16px; font-size: 14px;">
-                        <i class="ph ph-download-simple"></i> Export
+                        <i class="ph ph-download-simple"></i> Exportar
                     </button>
                 </div>
             </header>
 
             <div class="dashboard-content transactions-content">
                 <div class="filter-tabs">
-                    <button class="tab-btn active">All</button>
-                    <button class="tab-btn">Income</button>
-                    <button class="tab-btn">Expenses</button>
-                    <button class="tab-btn">Transfers</button>
+                    <button class="tab-btn active">Todas</button>
+                    <button class="tab-btn">Receitas</button>
+                    <button class="tab-btn">Despesas</button>
+                    <button class="tab-btn">Transferências</button>
                 </div>
 
                 <div class="transactions-container">
-                    <div class="transaction-group">
-                        <h3 class="group-date">Today</h3>
-                        <div class="transaction-item">
-                            <div class="tx-icon expense"><i class="ph ph-shopping-bag"></i></div>
-                            <div class="tx-info">
-                                <h4>Apple Store</h4>
-                                <span>Electronics • Debit Card</span>
-                            </div>
-                            <div class="tx-amount negative">-$1,299.00</div>
-                        </div>
-                        <div class="transaction-item">
-                            <div class="tx-icon expense"><i class="ph ph-coffee"></i></div>
-                            <div class="tx-info">
-                                <h4>Starbucks</h4>
-                                <span>Food & Drink • Credit Card</span>
-                            </div>
-                            <div class="tx-amount negative">-$6.50</div>
-                        </div>
-                    </div>
-
-                    <div class="transaction-group">
-                        <h3 class="group-date">Yesterday</h3>
-                        <div class="transaction-item">
-                            <div class="tx-icon income"><i class="ph ph-briefcase"></i></div>
-                            <div class="tx-info">
-                                <h4>Tech Corp Inc.</h4>
-                                <span>Salary • Direct Deposit</span>
-                            </div>
-                            <div class="tx-amount positive">+$4,250.00</div>
-                        </div>
-                        <div class="transaction-item">
-                            <div class="tx-icon expense"><i class="ph ph-house"></i></div>
-                            <div class="tx-info">
-                                <h4>Downtown Apartments</h4>
-                                <span>Housing • Bank Transfer</span>
-                            </div>
-                            <div class="tx-amount negative">-$1,800.00</div>
-                        </div>
-                        <div class="transaction-item">
-                            <div class="tx-icon transfer"><i class="ph ph-arrows-left-right"></i></div>
-                            <div class="tx-info">
-                                <h4>Savings Account</h4>
-                                <span>Transfer • Internal</span>
-                            </div>
-                            <div class="tx-amount neutral">-$500.00</div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </main>
@@ -270,7 +294,7 @@
                     </div>
                     <div class="ai-info">
                         <h2>FinAI Assistant</h2>
-                        <span class="ai-subtitle">Online • Personal Advisor</span>
+                        <span class="ai-subtitle">Online • Assistente financeiro</span>
                     </div>
                 </div>
                 <button class="icon-btn" style="border: none; background: transparent;">
@@ -284,19 +308,17 @@
                     <span class="time">2:14 PM</span>
                 </div>
                 <div class="message user-message">
-                    <div class="bubble">Yes, I bought a new MacBook for work. Can we categorize it as a business
-                        expense?</div>
+                    <div class="bubble">Sim, foi uma compra para trabalho. Pode ajustar a categoria?</div>
                     <span class="time">2:16 PM</span>
                 </div>
                 <div class="message ai-message">
-                    <div class="bubble">Done! I've updated the category to "Business Equipment". This will be reflected
-                        in your next tax report overview. 📊</div>
+                    <div class="bubble">Claro. A transação foi atualizada e já aparece no resumo da categoria.</div>
                     <span class="time">2:16 PM</span>
                 </div>
             </div>
             <div class="chat-input-area">
                 <div class="input-wrapper">
-                    <input type="text" placeholder="Type your message...">
+                    <input type="text" placeholder="Digite uma mensagem...">
                     <button class="mic-btn"><i class="ph ph-microphone"></i></button>
                     <button class="send-btn"><i class="ph-fill ph-paper-plane-right"></i></button>
                 </div>
@@ -307,12 +329,12 @@
         <main class="dashboard view" id="goals-dashboard">
             <header class="dashboard-header">
                 <div class="header-titles">
-                    <h1>Financial Goals</h1>
-                    <p>Track your progress towards what matters.</p>
+                    <h1>Metas financeiras</h1>
+                    <p>Acompanhe seu progresso em objetivos importantes.</p>
                 </div>
                 <div class="header-actions">
                     <button class="btn btn-primary" style="padding: 10px 16px; font-size: 14px;">
-                        <i class="ph ph-plus"></i> New Goal
+                        <i class="ph ph-plus"></i> Nova meta
                     </button>
                 </div>
             </header>
@@ -324,7 +346,7 @@
                             <div class="tx-icon income"><i class="ph ph-house-line"></i></div>
                             <div>
                                 <h2>Dream House Down Payment</h2>
-                                <span class="goal-deadline">Due Dec 2026 • 24 months left</span>
+                                <span class="goal-deadline">Até dez/2026 • 24 meses restantes</span>
                             </div>
                         </div>
                         <button class="icon-btn" style="border: none; background: transparent;"><i
@@ -413,7 +435,7 @@
                     </div>
                     <div class="ai-info">
                         <h2>FinAI Assistant</h2>
-                        <span class="ai-subtitle">Online • Personal Advisor</span>
+                        <span class="ai-subtitle">Online • Assistente financeiro</span>
                     </div>
                 </div>
                 <button class="icon-btn" style="border: none; background: transparent;"><i
@@ -422,7 +444,7 @@
             <div class="chat-area">
                 <div class="message ai-message">
                     <div class="bubble">You're doing great with your House Down Payment! You've saved $1,500 this month.
-                        🏡</div>
+                        Você está avançando bem nessa meta.</div>
                     <span class="time">11:05 AM</span>
                 </div>
                 <div class="message user-message">
@@ -438,7 +460,7 @@
             </div>
             <div class="chat-input-area">
                 <div class="input-wrapper">
-                    <input type="text" placeholder="Type your message...">
+                    <input type="text" placeholder="Digite uma mensagem...">
                     <button class="mic-btn"><i class="ph ph-microphone"></i></button>
                     <button class="send-btn"><i class="ph-fill ph-paper-plane-right"></i></button>
                 </div>
@@ -597,7 +619,7 @@
                     </div>
                     <div class="ai-info">
                         <h2>FinAI Assistant</h2>
-                        <span class="ai-subtitle">Online • Wealth Advisor</span>
+                        <span class="ai-subtitle">Online • Assistente financeiro</span>
                     </div>
                 </div>
                 <button class="icon-btn" style="border: none; background: transparent;"><i
@@ -606,7 +628,7 @@
             <div class="chat-area">
                 <div class="message ai-message">
                     <div class="bubble">Your portfolio is up 7.1% overall! Based on your risk profile, you're currently
-                        heavily weighted in tech stocks (AAPL, TSLA). 📈</div>
+                        concentrada em tecnologia. Vale acompanhar esse peso no seu planejamento.</div>
                     <span class="time">3:20 PM</span>
                 </div>
                 <div class="message user-message">
@@ -622,7 +644,7 @@
             </div>
             <div class="chat-input-area">
                 <div class="input-wrapper">
-                    <input type="text" placeholder="Type your message...">
+                    <input type="text" placeholder="Digite uma mensagem...">
                     <button class="mic-btn"><i class="ph ph-microphone"></i></button>
                     <button class="send-btn"><i class="ph-fill ph-paper-plane-right"></i></button>
                 </div>
@@ -634,43 +656,43 @@
     <div class="modal-overlay" id="addMoneyModal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Add Money</h2>
+                <h2>Adicionar receita</h2>
                 <button class="close-modal-btn" id="closeAddMoneyBtn"><i class="ph ph-x"></i></button>
             </div>
             <div class="modal-body">
-                <p class="modal-subtitle">Transfer funds from your linked accounts.</p>
+                <p class="modal-subtitle">Registre uma nova entrada no seu saldo.</p>
 
                 <div class="form-group amount-group">
-                    <label>Amount</label>
+                    <label>Valor</label>
                     <div class="amount-input-wrapper">
-                        <span class="currency-symbol">$</span>
+                        <span class="currency-symbol">R$</span>
                         <input type="number" placeholder="0.00" min="1" step="0.01" id="addMoneyAmount">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label>From</label>
+                    <label>Origem</label>
                     <div class="select-wrapper">
                         <select>
-                            <option value="bank1">Chase Checking (**** 1234)</option>
-                            <option value="bank2">Bank of America (**** 5678)</option>
-                            <option value="card">Visa Debit (**** 9012)</option>
+                            <option value="Salário">Salário</option>
+                            <option value="Freelance">Freelance</option>
+                            <option value="Outros">Outros</option>
                         </select>
                         <i class="ph ph-caret-down select-icon"></i>
                     </div>
                 </div>
 
                 <div class="quick-amounts">
-                    <button class="quick-btn">$50</button>
-                    <button class="quick-btn">$100</button>
-                    <button class="quick-btn">$500</button>
-                    <button class="quick-btn">$1k</button>
+                    <button class="quick-btn">R$50</button>
+                    <button class="quick-btn">R$100</button>
+                    <button class="quick-btn">R$500</button>
+                    <button class="quick-btn">R$1000</button>
                 </div>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-secondary cancel-modal-btn" id="cancelAddMoneyBtn"
-                    style="width: auto; padding: 12px 24px;">Cancel</button>
-                <button class="btn btn-primary" style="flex: 1;" id="confirmAddMoneyBtn">Confirm Transfer</button>
+                    style="width: auto; padding: 12px 24px;">Cancelar</button>
+                <button class="btn btn-primary" style="flex: 1;" id="confirmAddMoneyBtn">Salvar receita</button>
             </div>
         </div>
     </div>
